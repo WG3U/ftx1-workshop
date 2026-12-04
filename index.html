@@ -31,6 +31,7 @@ code,.hash{font-family:var(--mono);font-size:.8rem}
 .hero h1 span{color:var(--amber)}
 .hero p{color:var(--mute);max-width:560px;margin:0 0 6px}
 .hero .meta{font:600 .85rem var(--mono);color:var(--amber2);margin-top:14px}
+.hero .meta .thanks{font:500 .82rem/1.45 var(--sans);color:var(--mute);margin:6px 0 0;max-width:560px}
 .dial{background:var(--navy2);border:1px solid var(--edge);border-radius:14px;padding:16px 18px;font-family:var(--mono);font-size:.82rem;box-shadow:inset 0 0 40px rgba(60,198,180,.07)}
 .dial .lcd{background:#0a2a2a;color:#7ff5e3;border-radius:6px;padding:10px 12px;margin-bottom:10px;letter-spacing:.06em}
 .dial .lcd b{font-size:1.4rem;display:block;color:#b7fff4}
@@ -292,7 +293,10 @@ article.mod .more .hwnote{margin:10px 0 0;font-size:.84rem;color:var(--amber2)}
     <h1>WG3U FTX-1 <span>Firmware Workshop V12</span></h1>
     <p>Turn your own copy of Yaesu's FTX-1 MAIN and DISPLAY firmware into WG3U's extended build. It adds wider transmit coverage, AM and audio upgrades, a full-screen EQ graph, a bar-graph meter, and a better scope and waterfall.</p>
     <p>All the work runs on your computer, in this one page. Your firmware never leaves your computer. The page only talks to an anonymous build counter: it reads the running totals and adds 1 after each verified build.</p>
-    <div class="meta">Author: WG3U</div>
+    <div class="meta">Author: WG3U
+      <p class="thanks">Big thanks to KE4IUQ for sending me his mAT-1f tuner to develop the fix</p>
+      <p class="thanks">Also thanks to KJ5EXE for beta testing firmware.</p>
+    </div>
     <div class="jump"><a class="primary" href="#workshop">Build latest firmware (V12)</a><a href="#catalog">Browse the mods</a><a href="#safety">Read the risks</a><a href="#how-to-load">Going back to stock</a></div>
   </div>
   <div class="dial" aria-label="Build summary">
