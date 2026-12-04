@@ -23,7 +23,7 @@ The page delivers firmware only through the patcher; it offers no direct `.SFL` 
 
 | File | Original (input) | Patched (output) | Output tag CRC |
 |---|---|---|---|
-| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `36a8e65c8d6e8c64fc5cb11b6b693b126d9ce984f8f09fe890bb95540ba6ee27` | `2CA19F40` |
+| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `89487ad16bd5a066a3f8c0c4e3c4f216c5f5c0b055c76d0c679bd19943890786` | `C138D8AE` |
 | `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `65a268f08cf5f55090b34f6cdddd11efca6e0ff4649d92cb0e4ada7631498b4a` | `42938A7A` |
 
 ## Warnings
