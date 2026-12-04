@@ -293,7 +293,7 @@ article.mod .more .hwnote{margin:10px 0 0;font-size:.84rem;color:var(--amber2)}
     <p>Turn your own copy of Yaesu's FTX-1 MAIN and DISPLAY firmware into WG3U's extended build. It adds wider transmit coverage, AM and audio upgrades, a full-screen EQ graph, a bar-graph meter, and a better scope and waterfall.</p>
     <p>All the work runs on your computer, in this one page. Your firmware never leaves your computer. The page only talks to an anonymous build counter: it reads the running totals and adds 1 after each verified build.</p>
     <div class="meta">Author: WG3U</div>
-    <div class="jump"><a class="primary" href="#workshop">Build latest firmware (V12)</a><a href="#catalog">Browse the mods</a><a href="#safety">Read the risks</a><a href="#undo">Going back to stock</a></div>
+    <div class="jump"><a class="primary" href="#workshop">Build latest firmware (V12)</a><a href="#catalog">Browse the mods</a><a href="#safety">Read the risks</a><a href="#how-to-load">Going back to stock</a></div>
   </div>
   <div class="dial" aria-label="Build summary">
     <div class="lcd">TARGET BUILD<b id="lcdBuild">—</b></div>
@@ -639,23 +639,6 @@ certutil -hashfile FTX-1_DISPLAY_V0110.SFL SHA256</pre>
 
 </div></section>
 
-
-<section class="band paper" id="undo" style="padding-top:0"><div class="shell">
-  <div class="two">
-    <div class="box"><h3>Flashing the result</h3><ul class="timeline">
-      <li>Load <b>both</b> new files, MAIN and DISPLAY. They are built to work as a pair.</li>
-      <li>Use the procedure in Yaesu's FTX-1 Firmware Upgrade Manual: format the microSD card in the radio, copy both .SFL files directly into its FTX-1 folder, then run the update from the menu.</li>
-      <li>Keep power steady until the update finishes.</li>
-      <li>Yaesu calls for a reset after any update, so have your backup ready to reload.</li>
-    </ul></div>
-    <div class="box"><h3>Going back to stock</h3><ul class="timeline">
-      <li>Save any memories and settings you want to keep.</li>
-      <li>Flash your untouched Yaesu MAIN 01-13 and DISPLAY 01-10 files with the normal update steps.</li>
-      <li>Do a factory reset as the operating manual describes. This clears user settings.</li>
-      <li>Reload your memory and settings backup.</li>
-    </ul><p class="notes" style="color:#4a5566">This workshop only makes files. It cannot program, read or repair the radio.</p></div>
-  </div>
-</div></section>
 
 <section class="band alt" id="tech"><div class="shell">
   <div class="kicker">Under the hood</div>
