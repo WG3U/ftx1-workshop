@@ -23,8 +23,10 @@ The page delivers firmware only through the patcher; it offers no direct `.SFL` 
 
 | File | Original (input) | Patched (output) | Output tag CRC |
 |---|---|---|---|
-| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `89487ad16bd5a066a3f8c0c4e3c4f216c5f5c0b055c76d0c679bd19943890786` | `C138D8AE` |
-| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `65a268f08cf5f55090b34f6cdddd11efca6e0ff4649d92cb0e4ada7631498b4a` | `42938A7A` |
+| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `44929541f5d4a9228a787ad3b3c27fb9e0aaa7a90484cf7784410428c0ac17e1` | `88D13A2E` |
+| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `01126d7ecdc83e5d58ed95a6e3b7669c91af33b9801145f10fdc8a073df8ee3f` | `FA5B238A` |
+
+The V12 output includes the OPERATION SETTING scroll-past-OPTION fix, the SPA-1 Po meter fix, the MULTI meter style saved across power-off, the MULTI meter staying live in menus / the FUNC grid / WIRES-X (including the transmit rows in every mode), the EQ GRAPH WAITING badge fix, and the D-MODE key behaviour (a tap cycles CENTER / CURSOR / FIX; a long press in FIX opens the start-frequency entry; a long press in CENTER or CURSOR opens BUTTON SETUP). Flash both files the normal way, with both boxes ticked. Never use the three-key recovery method or a #UP0 file.
 
 ## Warnings
 
