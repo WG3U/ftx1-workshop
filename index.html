@@ -505,7 +505,7 @@ certutil -hashfile FTX-1_DISPLAY_V0110.SFL SHA256</pre>
     </div>
   </details>
   <p class="lede">Drop both Yaesu files in at once, in any order. The bench works out which is which from their SHA-256 fingerprints. It then builds the pair and gives you the two finished <code>.SFL</code> files, named exactly as the radio expects, ready to copy to the microSD card.</p>
-  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/2</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/4</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
+  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/2</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/5</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
   <div class="bench3">
     <div class="intake">
       <div class="zone" id="zone">
@@ -522,6 +522,7 @@ certutil -hashfile FTX-1_DISPLAY_V0110.SFL SHA256</pre>
         <label><input type="checkbox" data-pf> I'm keeping my original Yaesu SFL files untouched so I can go back to stock.</label>
         <label><input type="checkbox" data-pf> I'll flash on steady external 13.8 V power, and I'll transmit only where my licence allows.</label>
         <label><input type="checkbox" data-pf> Full Reset the radio after the new firmware is flashed</label>
+        <label><input type="checkbox" data-pf> Don't load a saved menu file right after updating. Some settings may have changed, and loading old settings can cause bugs or keep features from working properly.</label>
       </div>
       <button class="go" id="buildBtn" disabled>Build my firmware</button>
     </div>
