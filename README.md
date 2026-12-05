@@ -4,7 +4,7 @@
 
 **Author: WG3U**
 
-A single-page, browser-only patcher for the Yaesu FTX-1 field head. You load your own original Yaesu **MAIN 01-13** and **DISPLAY 01-10** firmware files. The page checks them, applies the latest WG3U extended build (V12, 4 December 2026), and gives you the two finished `.SFL` files to copy into the `FTX-1` folder on the radio's microSD card. A ZIP bundle with a README is offered as an option.
+A single-page, browser-only patcher for the Yaesu FTX-1 field head. You load your own original Yaesu **MAIN 01-13** and **DISPLAY 01-10** firmware files. The page checks them, applies the latest WG3U extended build (V12, 5 December 2026), and gives you the two finished `.SFL` files to copy into the `FTX-1` folder on the radio's microSD card. A ZIP bundle with a README is offered as an option.
 
 ## Credit
 
@@ -23,10 +23,10 @@ The page delivers firmware only through the patcher; it offers no direct `.SFL` 
 
 | File | Original (input) | Patched (output) | Output tag CRC |
 |---|---|---|---|
-| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `44929541f5d4a9228a787ad3b3c27fb9e0aaa7a90484cf7784410428c0ac17e1` | `88D13A2E` |
-| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `01126d7ecdc83e5d58ed95a6e3b7669c91af33b9801145f10fdc8a073df8ee3f` | `FA5B238A` |
+| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `cdb3fc3b1868fff4ed77b823af25aa958630156eaa32ff7a663ac77ea5425cb9` | `9C19DC6B` |
+| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `7e3dab73787114b9fe0bf87bbb3c415b5926bfa4dc6c93a9a05d5d7717c6673e` | `2413C34D` |
 
-The V12 output includes the OPERATION SETTING scroll-past-OPTION fix, the SPA-1 Po meter fix, the MULTI meter style saved across power-off, the MULTI meter staying live in menus / the FUNC grid / WIRES-X (including the transmit rows in every mode), the EQ GRAPH WAITING badge fix, and the D-MODE key behaviour (a tap cycles CENTER / CURSOR / FIX; a long press in FIX opens the start-frequency entry; a long press in CENTER or CURSOR opens BUTTON SETUP). Flash both files the normal way, with both boxes ticked. Never use the three-key recovery method or a #UP0 file.
+The V12 output includes the OPERATION SETTING scroll-past-OPTION fix, the SPA-1 Po meter fix, the MULTI meter style saved across power-off, the MULTI meter staying live in menus / the FUNC grid / WIRES-X (including the transmit rows in every mode), the EQ GRAPH WAITING badge fix, and the D-MODE key behaviour (a tap cycles CENTER / CURSOR / FIX; a long press in FIX opens the start-frequency entry; a long press in CENTER or CURSOR opens BUTTON SETUP). It also includes the NIGHT soft key (BUTTON SETUP 76. NIGHT; a tap cycles COLOR / RED / GREEN, saved across power-off), the fix for the clipped first frequency digit at 430-450 MHz (the meter box is narrower, so the meter values sit 10 px further left), and the CW LARGE panel font switch (a long press toggles large 3x32 and small 4x64 text, saved; not yet tested on a radio). Flash both files the normal way, with both boxes ticked. Never use the three-key recovery method or a #UP0 file.
 
 ## Warnings
 
