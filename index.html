@@ -288,6 +288,9 @@ article.mod .more .hwnote{margin:10px 0 0;font-size:.84rem;color:var(--amber2)}
 .sgroup img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--edge);background:#000}
 .sgroup figcaption{font-size:.8rem;color:var(--mute);margin-top:4px}
 .sgroup .figrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sgroup .figrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.sgroup .figrow figure{margin:12px 0 0}
+@media (max-width:700px){.sgroup .figrow,.sgroup .figrow2{grid-template-columns:1fr}}
 article.mod .more video{display:block;width:100%;max-width:800px;height:auto;border-radius:8px;margin:10px 0 4px;border:1px solid var(--edge);background:#000}
 .hashref td,.hashref th{font-size:.8rem}
 .hashref .hash{word-break:break-all}
@@ -715,6 +718,49 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
     <article class="mod"><div class="mh"><b>On-screen CW decoder v3.5</b><span class="badge b-ok">tested on air</span><span class="where">DISPLAY · scope audio</span></div><div class="more">Copies Morse from the scope's audio data with a tone filter and tracks the sending speed. It locks on faster at the start of a transmission, though the first characters print after a short pause.</div></article>
     <article class="mod wide" id="mod-cw-large"><div class="mh"><b>Large CW decoder view</b><span class="badge b-ok">tested on air</span><span class="where">DISPLAY + MAIN · tap the CW decode box</span></div><div class="more">Tap the CW decode box for a large view: 3 lines of 32 characters across the full width, with a live WPM header. Tap it again for the normal pane; the size is kept in the menu save.<figure><img src="img/v12/cw-large-emulator.png" alt="Large CW decoder pane: blue CW DECODE 20 WPM header and green text CQ CQ DE W1AW W1AW K" width="800" height="130" loading="lazy"><figcaption><b>Emulator render</b> of the V12 display code with a test message.</figcaption></figure></div></article>
     <article class="mod"><div class="mh"><b>CW LARGE panel font switch</b><span class="badge b-ok">tested on air</span><span class="where">DISPLAY + MAIN · CW LARGE panel</span></div><div class="more">In the large CW view, a long press toggles between the large font (3 × 32) and a small font (4 × 64). The choice is saved across power-off.</div></article>
+  </div>
+
+  <h3 id="display-suggested" style="margin:26px 0 4px;font:600 1.2rem var(--display);letter-spacing:.04em">Suggested Settings</h3>
+  <p class="lede suggest-intro">These are the display and scope settings WG3U runs on his own radio. Use them as a starting point for the scope, waterfall and trace.</p>
+  <div class="sgroup" id="suggest-display-pics" style="margin-top:14px">
+    <div class="figrow"><figure><img src="img/v13/d_trace.jpg" alt="FTX-1 D-TRACE pop-up: TRACE STYLE set to LINE+FILL (FILL, LINE, LINE+FILL choices) and AVERAGING set to 4 (OFF, 2, 4, 8, 16, 32 choices)" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo, D-TRACE menu.</b> TRACE STYLE LINE+FILL and AVERAGING 4.</figcaption></figure><figure><img src="img/v13/d_color.jpg" alt="FTX-1 D-COLOR pop-up: SCOPE COLOR set to COLOR-11, WATERFALL COLOR set to COLOR-1 and FREQUENCY COLOR set to COLOR-1" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo, D-COLOR menu.</b> SCOPE COLOR COLOR-11, WATERFALL COLOR COLOR-1, FREQUENCY COLOR COLOR-1.</figcaption></figure></div>
+  </div>
+  <div class="suggest-grid">
+    <div class="sgroup" id="suggest-scope-menu">
+      <h3>DISPLAY SETTING &rarr; SCOPE</h3>
+      <table class="spec"><thead><tr><th>Setting</th><th>Suggested</th></tr></thead><tbody>
+        <tr><td>RBW</td><td><span class="val">HIGH</span></td></tr>
+        <tr><td>SCOPE CTR</td><td><span class="val">CARRIER</span></td></tr>
+        <tr><td>2D DISP SENSITIVITY</td><td><span class="val">HI</span></td></tr>
+        <tr><td>3DSS DISP SENSITIVITY</td><td><span class="val">HI</span></td></tr>
+        <tr><td>AVERAGE</td><td><span class="val">2</span></td></tr>
+        <tr><td>WATERFALL COLOR</td><td><span class="val">TYPE 1</span></td></tr>
+        <tr><td>AUTO D-LEVEL</td><td><span class="val">ON</span></td></tr>
+        <tr><td>A-LEVEL TARGET</td><td><span class="val">10dB</span></td></tr>
+        <tr><td>WF FINE COLORS</td><td><span class="val">ON</span></td></tr>
+        <tr><td>WF COMBINE</td><td><span class="val">EMA</span></td></tr>
+        <tr><td>SMOOTH SPECTRUM</td><td><span class="val">LOW</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sgroup" id="suggest-dtrace-dcolor">
+      <h3>D-TRACE Menu</h3>
+      <table class="spec"><thead><tr><th>Setting</th><th>Suggested</th></tr></thead><tbody>
+        <tr><td>TRACE STYLE</td><td><span class="val">LINE+FILL</span></td></tr>
+        <tr><td>AVERAGING</td><td><span class="val">4</span></td></tr>
+      </tbody></table>
+      <h3 style="margin-top:14px">D-COLOR Menu</h3>
+      <table class="spec"><thead><tr><th>Setting</th><th>Suggested</th></tr></thead><tbody>
+        <tr><td>SCOPE COLOR</td><td><span class="val">COLOR-11</span></td></tr>
+        <tr><td>WATERFALL COLOR</td><td><span class="val">COLOR-1</span></td></tr>
+        <tr><td>FREQUENCY COLOR</td><td><span class="val">COLOR-1</span></td></tr>
+      </tbody></table>
+      <h3 style="margin-top:14px">Scope Bar / Soft Keys</h3>
+      <table class="spec"><thead><tr><th>Setting</th><th>Suggested</th></tr></thead><tbody>
+        <tr><td>MODE / SPEED / SPAN</td><td><span class="val">CENTER, FAST2, 50kHz</span></td></tr>
+        <tr><td>3DSS</td><td><span class="val">OFF</span></td></tr>
+        <tr><td>A-LEVEL</td><td><span class="val">ON (A-TARGET 10dB)</span></td></tr>
+      </tbody></table>
+    </div>
   </div>
 </div></section>
 
