@@ -362,7 +362,7 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
     <p class="lede">The bench builds V13 from your own original Yaesu files. It needs <b>all four originals at once</b> and checks every result against the exact V13 SHA-256 before you can save it: MAIN <span class="hash" style="white-space:nowrap">f79a827f…6bbc</span>, DISPLAY <span class="hash" style="white-space:nowrap">17b33bda…9919</span>, IF-DSP <span class="hash" style="white-space:nowrap">185f3baf…4742</span>, SPA-1 <span class="hash" style="white-space:nowrap">90dc5a94…b0bd</span>.</p>
     <ul class="fw-notes">
       <li>Load all four Yaesu originals together: <code>FTX-1_MAIN_V0113.SFL</code>, <code>FTX-1_DISPLAY_V0110.SFL</code>, <code>FTX-1_IFDSP_V0110.SFL</code> and <code>SPA-1_CTRL_V0114.SFL</code>. One, two or three files cannot be built, and you need Yaesu's SPA-1 file even without an SPA-1.</li>
-      <li>On the first boot after loading V13 the radio runs a full reset by itself, which clears memories and menu settings. Save them with MENU SAVE first, and don't load an old saved menu file straight after updating.</li>
+      <li>On the first boot after loading V13 the radio runs a full reset by itself, which clears memories and menu settings. Save them with MENU SAVE first.</li>
       <li>See <a href="#flashing">Flashing, Checksums &amp; Rollback</a> for the two-pass loading steps, the SHA-256 table and rollback.</li>
     </ul>
     <p class="fw-risk"><strong>Experimental, use at your own risk.</strong> This is custom firmware, not a Yaesu release, and V13 has been tested on the radio by WG3U. Known issue: on earlier test builds a rare front-panel freeze was seen with the CW decoder running and MULTI showing; a power cycle recovered it.</p>
@@ -370,7 +370,7 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
   <h2>Drop your files and press build</h2>
 
   <p class="lede">Drop all four Yaesu files in at once, in any order: MAIN 01-13, DISPLAY 01-10, IFDSP 01-10 and SPA-1 CTRL 01-14. The bench works out which is which from their SHA-256 fingerprints. <b>It only builds when all four originals are loaded and verified</b>; one, two or three files cannot be built. It then patches all four and gives you the four finished <code>.SFL</code> files, named exactly as the radio expects, ready to copy to the microSD card.</p>
-  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/4</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/5</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
+  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/4</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/4</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
   <div class="bench3">
     <div class="intake">
       <div class="zone" id="zone">
@@ -387,7 +387,6 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
         <label><input type="checkbox" data-pf> I'm keeping my original Yaesu SFL files untouched so I can go back to stock.</label>
         <label><input type="checkbox" data-pf> I'll flash on steady external 13.8 V power, and I'll transmit only where my licence allows.</label>
         <label><input type="checkbox" data-pf> Full Reset the radio after the new firmware is flashed</label>
-        <label><input type="checkbox" data-pf> Don't load a saved menu file right after updating. Some settings may have changed, and loading old settings can cause bugs or keep features from working properly.</label>
       </div>
       <button class="go" id="buildBtn" disabled>Load all 4 files to build (0/4)</button>
     </div>
