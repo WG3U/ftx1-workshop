@@ -291,6 +291,18 @@ article.mod .more .hwnote{margin:10px 0 0;font-size:.84rem;color:var(--amber2)}
 article.mod .more video{display:block;width:100%;max-width:800px;height:auto;border-radius:8px;margin:10px 0 4px;border:1px solid var(--edge);background:#000}
 .hashref td,.hashref th{font-size:.8rem}
 .hashref .hash{word-break:break-all}
+.audio-block{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px 18px;margin-top:16px}
+.audio-block h3{font:600 1.1rem var(--display);letter-spacing:.04em;margin:0 0 6px}
+.audio-block h3 .new{color:var(--amber);font:700 .74rem var(--mono);letter-spacing:.06em;margin-right:8px}
+.audio-block > p{color:var(--mute);font-size:.92rem}
+.audio-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin:10px 0 4px}
+.audio-modes .mode{border:1px dashed var(--edge);border-radius:10px;padding:10px 14px}
+.audio-modes .mode h4{margin:0 0 6px;font:700 .95rem var(--display);color:var(--amber)}
+.audio-modes .mode p{margin:0;color:var(--mute);font-size:.92rem}
+.audio-block figure{margin:12px 0 0}
+.audio-block figure img{display:block;width:100%;max-width:900px;height:auto;border-radius:8px;border:1px solid var(--edge);background:#000}
+.audio-block figcaption{font-size:.8rem;color:var(--mute);margin-top:4px}
+.audio-block h4.sub{margin:14px 0 6px;font:600 .95rem var(--display)}
 </style>
 </head>
 <body>
@@ -313,7 +325,7 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
       <p class="thanks">Big thanks to KE4IUQ for sending me his mAT-1f tuner to develop the fix</p>
       <p class="thanks">Also thanks to KJ5EXE for beta testing firmware.</p>
     </div>
-    <div class="jump"><a class="primary" href="#workshop">Build latest firmware (V13)</a><a href="#whats-new-v13">What's new in V13</a><a href="#suggested">Suggested audio settings</a><a href="#catalog">Browse the mods</a><a href="#safety">Read the risks</a><a href="#how-to-load">Going back to stock</a></div>
+    <div class="jump"><a class="primary" href="#workshop">Build latest firmware (V13)</a><a href="#whats-new-v13">What's new in V13</a><a href="#suggested">Audio &amp; suggested settings</a><a href="#catalog">Browse the mods</a><a href="#safety">Read the risks</a><a href="#how-to-load">Going back to stock</a></div>
   </div>
   <div class="dial" aria-label="Build summary">
     <div class="lcd">TARGET BUILD<b id="lcdBuild">—</b></div>
@@ -575,24 +587,52 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
 </div></section>
 
 
-<section class="band" id="suggested"><div class="shell">
-  <div class="kicker">Starting points</div>
-  <h2>Suggested Audio &amp; Gate Starting Points</h2>
-  <p class="lede suggest-intro">These are the settings WG3U runs on his own radio, read straight from the screens below. Use them as a starting point, then adjust for your microphone, your voice and your shack noise. The gate, expander and enhancer items are in MENU → OPERATION SETTING → TX AUDIO; the new items are off until you turn them on, and MENU SAVE stores them.</p>
+<section class="band" id="suggested"><div class="shell" id="audio">
+  <div class="kicker">Transmit audio</div>
+  <h2>Audio: TX Noise Gate, Downward Expander, Audio Enhancer &amp; EQ</h2>
+  <p class="lede suggest-intro">Everything about the transmit audio in one place: the new V13 TX noise gate and downward expander, the EQ GRAPH upgrades, the Aphex-style TX audio enhancer, and WG3U's suggested starting points. The gate, expander and enhancer items are in MENU → OPERATION SETTING → TX AUDIO; the new items are off until you turn them on, and MENU SAVE stores them.</p>
+
+  <div class="audio-block" id="mod-gate">
+    <h3><span class="new">NEW IN V13</span>TX Noise Gate &amp; Downward Expander</h3>
+    <p>A full TX noise gate and downward expander running in the IF-DSP: GATE MODE (OFF / EXPAND / GATE), THRESHOLD, RATIO, DEPTH, ATTACK, RELEASE and HOLD. The EQ GRAPH page shows the gate's live transfer curve and a GR (gain reduction) meter, and its frequency axis now runs 50 Hz–4 kHz. Tap the gate curve or the GR meter to jump to GATE MODE. Also fixes the mic UP/DN AGC. The gate settings are kept by MENU SAVE. See the <a href="#suggest-gate">suggested starting points</a> below.</p>
+    <div class="audio-modes">
+      <div class="mode" id="mode-gate"><h4>Noise Gate (GATE)</h4><p>Acts like a clean on/off valve. Once your voice drops below the threshold (after the Hold and Release times), it drops background shack and fan noise down to the set Depth floor, so pauses stay quiet.</p></div>
+      <div class="mode" id="mode-exp"><h4>Downward Expander (EXPAND)</h4><p>Acts like a smooth, progressive volume fader below the threshold. Instead of abruptly clamping straight to the floor, it reduces quieter signals proportionally according to the <b>Ratio</b>. For example, 2:1 means every 1 dB your voice drops below the threshold gets turned down by 2 dB, capped by Depth. That makes the transitions between talking and silence sound much more natural and transparent, especially with soft speech or room ambience, while still pushing down fan and shack noise between words.</p></div>
+    </div>
+  </div>
+
+  <div class="audio-block" id="audio-eqgraph">
+    <h3><span class="new">NEW IN V13</span>EQ Graph Upgrades</h3>
+    <p>The EQ GRAPH page shows the gate's live transfer curve and a GR (gain reduction) meter next to the EQ curves, so you can see when and how much the gate or expander is working. Its frequency axis now runs 50 Hz–4 kHz, and a tap on the gate curve or the GR meter jumps to GATE MODE. The mic UP/DN AGC is also fixed.</p>
+    <figure><img src="img/v13/05_eq_gate_2.jpg" alt="FTX-1 EQ GRAPH page: PROC parametric EQ curve with EQ1 100 Hz +10 dB, EQ2 1.2 kHz -3 dB, EQ3 3.6 kHz +17 dB, the GATE transfer curve at TH -44 with FLOOR 30 dB, and soft keys MIC EQ ON, PROC LEVEL 65, MIC GAIN 45, MONI LEVEL 65" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo.</b> EQ GRAPH with the processor EQ, the TX path (MIC → MIC EQ → PROC → GATE → TX), the gate transfer curve (TH -44, FLOOR 30 dB) and the GR meter.</figcaption></figure>
+  </div>
+
+  <div class="audio-block" id="mod-aphex">
+    <h3><span class="new">NEW IN V13</span>Aphex-Style TX Audio Enhancer</h3>
+    <p><b>TX Bass Enhance</b> (Big Bottom-style low-end boost with its own limiter: frequency, LEVEL and LIMIT), <b>TX Exciter</b> (Aural Exciter-style harmonic presence: crossover frequency, MIX and ODD/EVEN HARMONICS), a <b>70 Hz TX Low Cut</b>, and <b>TX Mic Polarity</b> (NORMAL / INVERT phase). All are processed in the IF-DSP and saved by MENU SAVE.</p>
+    <ul style="color:var(--mute);font-size:.92rem;margin:6px 0 0;padding-left:20px">
+      <li><b>TX Bass Enhance (Big Bottom-style):</b> adds controlled low-end weight and punch to your voice, with its own limiter.</li>
+      <li><b>TX Exciter (Aural Exciter-style):</b> adds synthesized high-frequency harmonics above a crossover frequency for presence and clarity.</li>
+      <li><b>TX Low Cut 70 Hz:</b> optional high-pass filter that strips sub-vocal rumble, desk bumps and fan thump.</li>
+      <li><b>TX Mic Polarity:</b> flips the mic audio phase 180° (NORMAL / INVERT) to suit the lopsided waveform of the human voice.</li>
+    </ul>
+  </div>
+
+  <h3 id="suggest-points" style="margin:26px 0 4px;font:600 1.2rem var(--display);letter-spacing:.04em">Suggested Audio &amp; Gate Starting Points</h3>
+  <p class="lede suggest-intro">These are the settings WG3U runs on his own radio. Use them as a starting point, then adjust for your microphone, your voice and your shack noise.</p>
   <div class="suggest-grid">
     <div class="sgroup" id="suggest-gate">
       <h3>Noise Gate &amp; Downward Expander</h3>
       <p>Cuts or lowers background noise between words, before the signal reaches the transmitter.</p>
-      <table class="spec"><thead><tr><th>Setting</th><th>Start at</th><th>What it does</th></tr></thead><tbody>
-        <tr><td>GATE MODE</td><td><span class="val">GATE</span></td><td>Chooses OFF, a hard (classic) noise gate that silences room and shack noise below the threshold, or a downward expander that smoothly lowers quiet background noise by the ratio instead of cutting it off abruptly.</td></tr>
-        <tr><td>GATE THRESHOLD</td><td><span class="val">5 (-44 dBFS)</span></td><td>The audio level where the gate or expander opens. Voice louder than this passes cleanly; quieter background noise is turned down.</td></tr>
-        <tr><td>GATE RATIO</td><td><span class="val">2:1</span></td><td>How strongly signal below the threshold is reduced (used for downward-expander and soft-gate shaping). A higher ratio means stronger suppression.</td></tr>
-        <tr><td>GATE DEPTH</td><td><span class="val">30 dB</span></td><td>The most the noise is reduced: how many dB quieter the background gets when the gate closes. A smaller depth avoids an unnatural dead-air drop.</td></tr>
-        <tr><td>GATE ATTACK</td><td><span class="val">MID 3ms</span></td><td>How fast the gate opens when you start speaking. Fast enough not to clip the start of words.</td></tr>
-        <tr><td>GATE RELEASE</td><td><span class="val">MID 150ms</span></td><td>How smoothly the gate closes after you stop speaking.</td></tr>
-        <tr><td>GATE HOLD</td><td><span class="val">60ms</span></td><td>How long the gate stays open after your voice drops below the threshold before the release starts, so it does not chatter between syllables.</td></tr>
-      </tbody></table>
-      <figure><img src="img/v13/08_settings_gate_top.jpg" alt="FTX-1 OPERATION SETTING list showing the GATE settings at the top of the list" width="1200" height="1600" loading="lazy"><figcaption><b>Radio photo.</b> The GATE settings in OPERATION SETTING.</figcaption></figure>
+      <table class="spec"><thead><tr><th>Setting</th><th>Start at</th><th>What it does (Gate and Downward Expander)</th></tr></thead><tbody>
+<tr><td>GATE MODE</td><td><span class="val">GATE</span></td><td>Chooses <b>OFF</b>, <b>GATE</b> (Noise Gate) or <b>EXPAND</b> (Downward Expander), as explained above.</td></tr>
+<tr><td>GATE THRESHOLD</td><td><span class="val">5 (-44 dBFS)</span></td><td>The audio level that separates your voice from background noise, for both modes. Voice louder than this passes untouched. When your level falls below it, the Noise Gate closes and the Downward Expander starts reducing.</td></tr>
+<tr><td>GATE RATIO</td><td><span class="val">2:1</span></td><td>Sets the slope of the <b>Downward Expander</b>: how many dB the signal is turned down for every 1 dB it sits below the threshold. At 2:1, 5 dB below the threshold becomes 10 dB down. A higher ratio gives stronger, steeper suppression; a lower ratio is gentler. (In GATE mode the reduction is the full Depth, not a slope.)</td></tr>
+<tr><td>GATE DEPTH</td><td><span class="val">30 dB</span></td><td>The maximum reduction, for both modes. In GATE mode it is the floor the background drops to when the gate closes; for the Downward Expander it caps how far the ratio can turn the signal down. A smaller depth avoids an unnatural dead-air drop.</td></tr>
+<tr><td>GATE ATTACK</td><td><span class="val">MID 3ms</span></td><td>How fast the gate or expander opens (stops reducing) when you start speaking, in both modes. Fast enough not to clip the start of words.</td></tr>
+<tr><td>GATE RELEASE</td><td><span class="val">MID 150ms</span></td><td>How smoothly the gate or expander closes (starts reducing again) after your voice falls below the threshold and the Hold time has passed, in both modes.</td></tr>
+<tr><td>GATE HOLD</td><td><span class="val">60ms</span></td><td>How long the gate or expander stays open after your voice drops below the threshold before the release begins, in both modes, so it does not chatter between syllables.</td></tr>
+</tbody></table>
     </div>
     <div class="sgroup" id="suggest-eq">
       <h3>PROC / Parametric Mic EQ</h3>
@@ -606,7 +646,6 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
         <tr><td>EQ2 MID</td><td><span class="val">1.2 kHz · -3 dB · BWTH 0 (Q=0.5)</span></td><td>A gentle, broad dip that reduces nasal or boxy midrange.</td></tr>
         <tr><td>EQ3 HIGH</td><td><span class="val">3.6 kHz · +17 dB · BWTH 2 (Q=2)</span></td><td>Crisp top-end articulation and intelligibility.</td></tr>
       </tbody></table>
-      <figure><img src="img/v13/05_eq_gate_2.jpg" alt="FTX-1 EQ GRAPH page: PROC parametric EQ curve with EQ1 100 Hz +10 dB, EQ2 1.2 kHz -3 dB, EQ3 3.6 kHz +17 dB, the GATE transfer curve at TH -44 with FLOOR 30 dB, and soft keys MIC EQ ON, PROC LEVEL 65, MIC GAIN 45, MONI LEVEL 65" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo.</b> EQ GRAPH with the processor EQ, the TX path (MIC → MIC EQ → PROC → GATE → TX), the gate transfer curve (TH -44, FLOOR 30 dB) and the GR meter.</figcaption></figure>
     </div>
     <div class="sgroup" id="suggest-bass">
       <h3>TX Bass Enhance (Big Bottom-style)</h3>
@@ -616,7 +655,6 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
         <tr><td>TX BASS LEVEL</td><td><span class="val">7 dB</span></td><td>How much enhanced low-frequency weight is added to your voice.</td></tr>
         <tr><td>TX BASS LIMIT</td><td><span class="val">-12 dB</span></td><td>A dynamic ceiling that keeps the boosted bass tight, so it does not over-drive the transmitter or sound muddy.</td></tr>
       </tbody></table>
-      <figure><img src="img/v13/07_settings_gate_bass.jpg" alt="FTX-1 OPERATION SETTING list: GATE RELEASE MID 150ms, GATE HOLD 60ms, TX BASS ENHANCE 80Hz, TX BASS LEVEL 7dB, TX BASS LIMIT -12dB" width="1200" height="1600" loading="lazy"><figcaption><b>Radio photo.</b> GATE RELEASE, GATE HOLD and the TX BASS settings.</figcaption></figure>
     </div>
     <div class="sgroup" id="suggest-exciter">
       <h3>TX Exciter (Aural Exciter-style) &amp; Pre-Conditioning</h3>
@@ -628,7 +666,6 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
         <tr><td>TX LOW CUT 70Hz</td><td><span class="val">OFF</span></td><td>Optional 70 Hz high-pass filter that strips sub-vocal rumble, desk bumps and fan thump. Leave it OFF if you want the full low end with Bass Enhance.</td></tr>
         <tr><td>TX MIC POLARITY</td><td><span class="val">NORMAL</span></td><td>Flips the mic audio phase 180° (NORMAL or INVERT). Human voice waveforms are lopsided, so the right polarity gives better peak headroom and more symmetrical modulation.</td></tr>
       </tbody></table>
-      <figure><img src="img/v13/06_settings_exciter.jpg" alt="FTX-1 OPERATION SETTING list showing the TX EXCITER settings" width="1200" height="1600" loading="lazy"><figcaption><b>Radio photo.</b> The TX EXCITER, TX LOW CUT and TX MIC POLARITY settings.</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -646,8 +683,7 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
 
   <div class="cat" data-cat="v13" id="whats-new-v13"><h3><i>🆕</i>What's new in V13</h3><div class="cards">
     <article class="mod isnew wide" id="mod-fullscope3"><div class="mh"><b>Full Scope 3-tap cycle</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · DISPLAY · FULL SCP soft key</span></div><div class="more">Each tap of FULL SCP now steps through three views: <b>50/50</b>, then <b>75/25</b>, then <b>OFF</b> (back to the normal screen).<div class="figrow"><figure><img src="img/v13/02_fullscope_50_50.jpg" alt="FTX-1 FULL SCOPE in the 50/50 view" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo, 50/50.</b> First tap.</figcaption></figure><figure><img src="img/v13/03_fullscope_75_25.jpg" alt="FTX-1 FULL SCOPE in the 75/25 view with a larger waterfall" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo, 75/25.</b> Second tap. A third tap turns FULL SCOPE off.</figcaption></figure></div></div></article>
-    <article class="mod isnew wide" id="mod-gate"><div class="mh"><b>TX noise gate &amp; downward expander + EQ graph upgrades</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · IF-DSP + MAIN + DISPLAY · OPERATION SETTING → TX AUDIO / EQ GRAPH</span></div><div class="more">A full TX noise gate and downward expander running in the IF-DSP: GATE MODE (OFF / EXPAND / GATE), THRESHOLD, RATIO, DEPTH, ATTACK, RELEASE and HOLD. The EQ GRAPH page shows the gate's live transfer curve and a GR (gain reduction) meter, and its frequency axis now runs 50 Hz–4 kHz. Tap the gate curve or the GR meter to jump to GATE MODE. Also fixes the mic UP/DN AGC. The gate settings are kept by MENU SAVE. See the <a href="#suggested">suggested starting points</a>.<figure><img src="img/v13/05_eq_gate_2.jpg" alt="FTX-1 EQ GRAPH page with the PROC parametric EQ curve, TX PATH box, GATE transfer curve and GR meter" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo.</b> EQ GRAPH with the gate curve (TH -44, FLOOR 30 dB) on the right and the GR meter at the top.</figcaption></figure></div></article>
-    <article class="mod isnew wide" id="mod-aphex"><div class="mh"><b>Aphex-style TX audio enhancer</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · IF-DSP + MAIN · OPERATION SETTING → TX AUDIO</span></div><div class="more"><b>TX Bass Enhance</b> (Big Bottom-style low-end boost with its own limiter: frequency, LEVEL and LIMIT), <b>TX Exciter</b> (Aural Exciter-style harmonic presence: crossover frequency, MIX and ODD/EVEN HARMONICS), a <b>70 Hz TX Low Cut</b>, and <b>TX Mic Polarity</b> (NORMAL / INVERT phase). All are processed in the IF-DSP and saved by MENU SAVE.<div class="figrow"><figure><img src="img/v13/07_settings_gate_bass.jpg" alt="TX BASS ENHANCE 80Hz, TX BASS LEVEL 7dB, TX BASS LIMIT -12dB in OPERATION SETTING" width="1200" height="1600" loading="lazy"><figcaption><b>Radio photo.</b> TX BASS settings.</figcaption></figure><figure><img src="img/v13/06_settings_exciter.jpg" alt="TX EXCITER settings in OPERATION SETTING" width="1200" height="1600" loading="lazy"><figcaption><b>Radio photo.</b> TX EXCITER settings.</figcaption></figure></div></div></article>
+    <article class="mod isnew wide" id="mod-audio-v13"><div class="mh"><b>TX audio: noise gate &amp; downward expander, EQ graph upgrades, Aphex-style enhancer</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · IF-DSP + MAIN + DISPLAY · OPERATION SETTING → TX AUDIO / EQ GRAPH</span></div><div class="more">All the V13 transmit-audio changes, with explanations of the Noise Gate and Downward Expander and WG3U's suggested starting points, are together in the <a href="#suggested">Audio section</a>.</div></article>
     <article class="mod isnew" id="mod-fan"><div class="mh"><b>4-mode SPA-1 fan control</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · SPA-1 + MAIN + DISPLAY · FAN soft key (BUTTON SETUP 77) · <code>SPA-1_CTRL_V0114.SFL</code></span></div><div class="more">Put FAN on a soft key and each tap cycles <b>NORMAL → LOW → MED → HIGH</b>. NORMAL is the stock automatic behaviour. LOW, MED and HIGH set a minimum fan level; the SPA-1's own temperature logic still raises the fan to HIGH when the amp gets hot, in every mode. A change made while transmitting is applied after TX. Needs the V13 SPA-1 file loaded in the OPT pass; with a stock SPA-1, LOW, MED and HIGH are refused and the amp keeps its stock fan behaviour.</div></article>
     <article class="mod isnew wide" id="mod-swrscan"><div class="mh"><b>SWR scan overhaul &amp; live demo</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · MAIN + DISPLAY · SWR SCAN</span></div><div class="more">The redesigned SWR sweep draws the previous sweep (blue) behind the current one (yellow), shows the <b>MIN</b> SWR and its frequency, the <b>1.5:1</b>, <b>2:1</b> and <b>3:1</b> bandwidth readouts, and a zoned SWR meter bar.<figure><img src="img/v13/01_swr_scan.jpg" alt="FTX-1 SWR scan screen with the sweep graph, minimum SWR readout and SCAN, MODE and EXIT soft keys" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo.</b> The SWR scan screen.</figcaption></figure><figure class="shot-wide"><video src="media/v13-swr-scan-demo.mp4" width="1000" height="600" muted loop playsinline autoplay controls preload="metadata" aria-label="Silent screen recording of the FTX-1 SWR scan running on the radio"></video><figcaption><b>Radio video (silent).</b> An SWR scan running on WG3U's radio, cropped to the screen and steadied. Near the end the left meter panel switches from Po/ALC/COMP/SWR to S/TEMP/SWR/VOL; that is the radio's own display.</figcaption></figure></div></article>
     <article class="mod isnew" id="mod-tunetone"><div class="mh"><b>SWR audio tune tone</b><span class="badge b-ok">tested on air</span><span class="where"><span class="new">New in V13</span> · MAIN · SWR SCAN → TONE</span></div><div class="more">A live audio tone while you tune, so you can adjust an antenna or tuner by ear. Its volume follows the AF GAIN knob, and turning the knob changes it while the tone is playing.</div></article>
