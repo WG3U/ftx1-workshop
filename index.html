@@ -358,7 +358,7 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
   <div class="fw-dl" id="latest-v13">
     <h2>Latest build: V13</h2>
     <p class="fw-date">11 December 2026</p>
-    <p class="lede">V13 is the first build that changes all four firmware files: MAIN, DISPLAY, IF-DSP and the SPA-1 controller. New in V13 are the TX noise gate and downward expander, the Aphex-style TX audio enhancer, 4-mode SPA-1 fan control, the Full Scope 3-tap cycle, a redesigned SWR scan with audio tune tone, live supply voltage, an APRS TX band-edge clamp and MENU SAVE validation. Everything from earlier builds is still included, and each feature is listed once, in its topic section below.</p>
+    <p class="lede">V13 is the first build that changes all four firmware files: MAIN, DISPLAY, IF-DSP and the SPA-1 controller. New in V13 are the TX noise gate and downward expander, the Aphex-style TX audio enhancer, 4-mode SPA-1 fan control, the Full Scope 3-tap cycle, a redesigned SWR scan with audio tune tone, live supply voltage, an APRS TX band-edge clamp, MENU SAVE validation and a mic UP/DN button fix that eliminates audio distortion. Everything from earlier builds is still included, and each feature is listed once, in its topic section below.</p>
     <p class="lede">The bench builds V13 from your own original Yaesu files. It needs <b>all four originals at once</b> and checks every result against the exact V13 SHA-256 before you can save it: MAIN <span class="hash" style="white-space:nowrap">f79a827f…6bbc</span>, DISPLAY <span class="hash" style="white-space:nowrap">17b33bda…9919</span>, IF-DSP <span class="hash" style="white-space:nowrap">185f3baf…4742</span>, SPA-1 <span class="hash" style="white-space:nowrap">90dc5a94…b0bd</span>.</p>
     <ul class="fw-notes">
       <li>Load all four Yaesu originals together: <code>FTX-1_MAIN_V0113.SFL</code>, <code>FTX-1_DISPLAY_V0110.SFL</code>, <code>FTX-1_IFDSP_V0110.SFL</code> and <code>SPA-1_CTRL_V0114.SFL</code>. One, two or three files cannot be built, and you need Yaesu's SPA-1 file even without an SPA-1.</li>
@@ -425,7 +425,7 @@ article.mod .more video{display:block;width:100%;max-width:800px;height:auto;bor
 
   <div class="audio-block" id="audio-eqgraph">
     <h3><span class="new">NEW IN V13</span>EQ Graph Upgrades</h3>
-    <p>The EQ GRAPH page shows the gate's live transfer curve and a GR (gain reduction) meter next to the EQ curves, so you can see when and how much the gate or expander is working. Its frequency axis now runs 50 Hz–4 kHz, and a tap on the gate curve or the GR meter jumps to GATE MODE. The mic UP/DN AGC is also fixed.</p>
+    <p>The EQ GRAPH page shows the gate's live transfer curve and a GR (gain reduction) meter next to the EQ curves, so you can see when and how much the gate or expander is working. Its frequency axis now runs 50 Hz–4 kHz, and a tap on the gate curve or the GR meter jumps to GATE MODE. The mic UP/DN buttons are also fixed so using them does not cause audio distortion.</p>
     <figure><img src="img/v13/05_eq_gate_2.jpg" alt="FTX-1 EQ GRAPH page: PROC parametric EQ curve with EQ1 100 Hz +10 dB, EQ2 1.2 kHz -3 dB, EQ3 3.6 kHz +17 dB, the GATE transfer curve at TH -44 with FLOOR 30 dB, and soft keys MIC EQ ON, PROC LEVEL 65, MIC GAIN 45, MONI LEVEL 65" width="1600" height="1200" loading="lazy"><figcaption><b>Radio photo.</b> EQ GRAPH with the processor EQ, the TX path (MIC → MIC EQ → PROC → GATE → TX), the gate transfer curve (TH -44, FLOOR 30 dB) and the GR meter.</figcaption></figure>
   </div>
 
