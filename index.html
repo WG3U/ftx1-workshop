@@ -473,7 +473,9 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
         <figcaption>Step 11. Power on while holding BACK and FINE/FAST. Firmware Upgrade Manual, p. 9.</figcaption>
       </figure>
       <h3 id="spa1-pass">Second pass: the SPA-1 (OPT) file</h3>
-      <p>V13 includes a modified SPA-1 controller file, <code>SPA-1_CTRL_V0114.SFL</code>, for the 4-mode fan control. With an SPA-1 connected and on external DC power, hold [FUNC], open EXTENSION SETTING → SD CARD → FIRMWARE UPDATE, mark only OPT, then UPDATE and OK, wait for the restart, and reset again. Without an SPA-1, skip this pass; the V13 MAIN works with a stock SPA-1 or none.</p>
+      <p>Flash <b>MAIN, DISPLAY and IFDSP together first</b> (steps 1–11 above), including the reset at step 11. Then flash <b>SPA-1</b> (<code>SPA-1_CTRL_V0114.SFL</code>, for the 4-mode fan control) <b>in its own separate OPT-only pass</b>: do not mark OPT together with the other files. With all four marked at once, the OPT step can fail to take and leave the SPA-1 on stock firmware, so the FAN label still cycles but the fan ignores LOW, MED and HIGH.</p>
+      <p>For the SPA-1 pass, keep the Field head connected to the SPA-1 with the SPA-1 on external DC power. Hold [FUNC], open EXTENSION SETTING → SD CARD → FIRMWARE UPDATE, mark <b>only OPT</b>, then touch UPDATE and OK and wait for the restart. Then reset again (hold [BACK] and [FINE/FAST] while turning the radio on), so the radio is reset before and after the SPA-1 pass.</p>
+      <p><b>Check it worked:</b> in receive, set FAN to <b>HIGH</b> and confirm the SPA-1 fan ramps up within a few seconds. Without an SPA-1, skip this pass; the V13 MAIN works with a stock SPA-1 or none.</p>
 
       <h3>If MAIN is still V01.00</h3>
       <p>Skip this section unless SOFT VERSION shows MAIN as V01.00. In that case the manual says not to skip these bootloader steps, then continue from “Press and hold the [FUNC] knob” in the section above (its step 12).</p>
@@ -548,7 +550,7 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
   <h2>Drop your files and press build</h2>
 
   <p class="lede">Drop all four Yaesu files in at once, in any order: MAIN 01-13, DISPLAY 01-10, IFDSP 01-10 and SPA-1 CTRL 01-14. The bench works out which is which from their SHA-256 fingerprints. <b>It only builds when all four originals are loaded and verified</b>; one, two or three files cannot be built. It then patches all four and gives you the four finished <code>.SFL</code> files, named exactly as the radio expects, ready to copy to the microSD card.</p>
-  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/4</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/4</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
+  <div class="leds" id="leds"><span data-l="files"><i></i>FILES <b class="v">0/4</b></span><span data-l="pre"><i></i>PRE-FLIGHT <b class="v">0/5</b></span><span data-l="build"><i></i>BUILD <b class="v">idle</b></span><span data-l="net" class="lit"><i></i>FIRMWARE STAYS LOCAL</span><span data-l="count" id="buildCount" class="lit countled" hidden><i></i>BUILDS <b class="v"></b></span></div>
   <div class="bench3">
     <div class="intake">
       <div class="zone" id="zone">
@@ -565,6 +567,7 @@ certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256</pre>
         <label><input type="checkbox" data-pf> I'm keeping my original Yaesu SFL files untouched so I can go back to stock.</label>
         <label><input type="checkbox" data-pf> I'll flash on steady external 13.8 V power, and I'll transmit only where my licence allows.</label>
         <label><input type="checkbox" data-pf> Full Reset the radio after the new firmware is flashed</label>
+        <label><input type="checkbox" data-pf> <strong>I will flash MAIN, DISPLAY and IFDSP together first, then flash SPA-1 in its own separate OPT-only pass, and check that FAN HIGH ramps the fan up in RX.</strong></label>
       </div>
       <button class="go" id="buildBtn" disabled>Load all 4 files to build (0/4)</button>
     </div>
