@@ -1,12 +1,19 @@
-# WG3U FTX-1 Firmware Workshop — V13
+# WG3U FTX-1 Firmware Workshop — V13.5
 
 **Live page:** https://wg3u.github.io/ftx1-workshop/
 
 **Author: WG3U**
 
-A single-page, browser-only patcher for the Yaesu FTX-1 and the SPA-1 amplifier. You load **all four** of your own original Yaesu firmware files at once — **MAIN 01-13**, **DISPLAY 01-10**, **IFDSP 01-10** and **SPA-1 CTRL 01-14**. The page checks them, applies the latest WG3U extended build (V13, 11 December 2026), and gives you the four finished `.SFL` files to copy into the `FTX-1` folder on the radio's microSD card. A ZIP bundle with a README is offered as an option.
+A single-page, browser-only patcher for the Yaesu FTX-1 and the SPA-1 amplifier. You load **all four** of your own original Yaesu firmware files at once — **MAIN 01-13**, **DISPLAY 01-10**, **IFDSP 01-10** and **SPA-1 CTRL 01-14**. The page checks them, applies the latest WG3U extended build (V13.5, 17 December 2026), and gives you the four finished `.SFL` files to copy into the `FTX-1` folder on the radio's microSD card. A ZIP bundle with a README is offered as an option.
 
 **All four files are mandatory.** The bench will not build one, two or three files: the build button and every download stay disabled until all four originals are loaded and their SHA-256 values verified, and the patch function itself refuses a partial set. If any one of the four fails, nothing is released.
+
+## What's new in V13.5
+
+- **Full scope in MULTI:** with FULL SCOPE on, the full-screen scope stays up when you switch to the MULTI meter, including with D-TRACE active.
+- **Meter peak modes:** METER PEAK (NORMAL / SHADED / NEEDLE), METER PEAK COLOR and PEAK HANG TIME (0.1–1.5 s) for bar-graph and needle meters; included in SD MENU SAVE / LOAD.
+- **Refined CW decoder:** smoother speed tracking and a fix for decoder collapse on weak, fading or uneven keying.
+- **Night mode saving:** Night mode (RED / GREEN) is saved immediately when selected and restores cleanly after power-off without Error 001; the LEDs auto-dim to 5% and the blue POWER lamp stays off.
 
 ## What's new in V13
 
@@ -26,7 +33,7 @@ Everything from V12 is still included. The page also lists WG3U's suggested audi
 1. Format the microSD card in the radio, then copy all four files directly into the `FTX-1` folder (not a subfolder), keeping the exact names.
 2. **Field-head pass:** FUNC → EXTENSION SETTING → SD CARD → FIRMWARE UPDATE, tick **DISPLAY, MAIN and DSP**, UPDATE, OK, wait for the automatic restart, then reset.
 3. **SPA-1 pass (only with an SPA-1 connected):** FIRMWARE UPDATE again, tick **OPT** only, UPDATE, OK, wait for the restart, then reset again.
-4. Never use the three-key recovery method or a #UP0 file. The first boot of V13 runs a full reset by itself, so save memories and settings first.
+4. Never use the three-key recovery method or a #UP0 file. The first boot of V13.5 runs a full reset by itself, so save memories and settings first.
 
 Check each file on Windows before copying:
 
@@ -37,16 +44,16 @@ certutil -hashfile FTX-1_IFDSP_V0110.SFL SHA256
 certutil -hashfile SPA-1_CTRL_V0114.SFL SHA256
 ```
 
-## Expected hashes (SHA-256), V13
+## Expected hashes (SHA-256), V13.5
 
 The page delivers firmware only through the patcher; it offers no direct `.SFL` downloads.
 
-| File | Original (input) | Patched V13 (output) | Size · output tag CRC |
+| File | Original (input) | Patched V13.5 (output) | Size · output tag CRC |
 |---|---|---|---|
-| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `f79a827fdd22bc354147debcecf44f42cc56f9ae579f19e64e2e802e43716bbc` | 4,603,820 B · MC `B7B7EF0C` |
-| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `17b33bda804e7a10fbb91ecf2724ccfe5a64c03c5218bab184ebddcc73239919` | 2,946,720 B · PC `8FBD6A69` |
+| `FTX-1_MAIN_V0113.SFL` | `de02ce415b37ca6621ed0bac2f8e7bd63d45f3022a62868598950502ed033f5c` | `ead5fb62b706c2443291f27494434f2e315baed6c5d64997798c4a4f866e8e6c` | 4,611,836 B · MC `4E82A2FD` |
+| `FTX-1_DISPLAY_V0110.SFL` | `962fda27ae2f0a0deedb039b868a545ef0f6736b686c266e19f231dbe3973bba` | `7145c81dbbd26cc371c2912554ca0b81bd92465db40658c1898ab56b5ee663a7` | 2,949,696 B · PC `17FCC605` |
 | `FTX-1_IFDSP_V0110.SFL` | `477afb2ae9f8d04ed5c7f1036eb7f84e23c98593edc9458db14be6351335f3e0` | `185f3baf1f879abbb2fece0e5cceb4f436c49570cd0fffb3ad0d4d4e62d4e742` | 538,940 B · ID `3599A459` |
-| `SPA-1_CTRL_V0114.SFL` | `5133a71231607819f3622b26d555edb54127b08fe16fa152b8c4c11d660c7a98` | `90dc5a9470a4c854edf1363fbc00721910287bbaae389832bab4feaca773b0bd` | 112,180 B · CR `7946F873` |
+| `SPA-1_CTRL_V0114.SFL` | `5133a71231607819f3622b26d555edb54127b08fe16fa152b8c4c11d660c7a98` | `75d5bc4fdb3ec13bf25dd0976472c6406c0e6549bea4a6798bb59e582e7ae3c9` | 112,254 B · CR `7AEB554D` |
 
 ## Privacy and what this repo contains
 
@@ -58,7 +65,7 @@ The page delivers firmware only through the patcher; it offers no direct `.SFL` 
 
 ## Going back to stock
 
-Flash Yaesu's original MAIN 01-13, DISPLAY 01-10 and IFDSP 01-10 together (DISPLAY, MAIN and DSP ticked), then reset. If you loaded the V13 SPA-1 file, also flash the stock SPA-1 CTRL 01-14 in an OPT-only pass and reset again. Reload your saved memories and settings afterwards.
+Flash Yaesu's original MAIN 01-13, DISPLAY 01-10 and IFDSP 01-10 together (DISPLAY, MAIN and DSP ticked), then reset. If you loaded the V13.5 SPA-1 file, also flash the stock SPA-1 CTRL 01-14 in an OPT-only pass and reset again. Reload your saved memories and settings afterwards.
 
 ## Warnings
 
